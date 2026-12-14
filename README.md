@@ -22,7 +22,7 @@ The Dashboard contains the audited entity, audit firm, balance date, letter date
 | `AuditConfirmation_Template.xlsx` | Macro-free source workbook with example inputs and letter template. |
 | `src/ConfirmationGenerator.bas` | VBA source code for review and reuse. |
 | `UserGuide.txt` | Setup and operating instructions. |
-| `screenshots/` | Dashboard and template previews. |
+| `screenshots/` | Dashboard, template and output previews. |
 | `sample_output/` | Destination for verified demonstration letters; initially contains instructions only. |
 
 ## Quick start (Windows desktop Excel)
@@ -40,16 +40,6 @@ If `AuditConfirmation.xlsm` has already been built, open it, enable macros only 
 ## Implementation
 
 The source uses one VBA module with worksheet ranges, loops, conditional checks, template copying, file naming, SaveAs and PageSetup. No external libraries or statistical models are required.
-
-## Screenshots
-
-### Data entry dashboard
-
-![Dashboard](screenshots/Dashboard.png)
-
-### Confirmation letter template
-
-![Template](screenshots/Template.png)
 
 ## Verification
 
