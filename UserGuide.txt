@@ -1,0 +1,34 @@
+AUDIT CONFIRMATION LETTER GENERATOR
+USER GUIDE - WINDOWS DESKTOP EXCEL
+
+OPTION A: DIRECT USE
+(Available after the macro-enabled workbook has been built.)
+1. Open AuditConfirmation.xlsm in desktop Excel.
+2. Enable macros only if you trust the workbook. Follow your organization's security policy.
+3. Open Dashboard and enter the audit information in B3:B8.
+4. Enter one counterparty per row, starting at row 13. Fill all six numeric amounts; use zero when not applicable.
+5. Click Generate Letters and select an empty output folder.
+6. Review the completion message, generated files and print previews.
+
+OPTION B: MANUAL SETUP / FIRST-TIME BUILD
+1. Open AuditConfirmation_Template.xlsx.
+2. Use File > Save As and choose Excel Macro-Enabled Workbook (*.xlsm). Name the copy AuditConfirmation.xlsm.
+3. Press Alt+F11. Select the new workbook project in the VBA Editor, then choose File > Import File and import src/ConfirmationGenerator.bas.
+4. Return to Excel. If Developer is hidden, use File > Options > Customize Ribbon and enable Developer.
+5. On Dashboard, choose Developer > Insert > Button (Form Control). Draw the button in a blank area without covering input data. Assign GenerateLetters and rename the button Generate Letters.
+6. Save the workbook. Follow Option A to test it.
+
+INPUT RULES
+- Enter a December 31 balance date and a letter date on or after that date.
+- Use one currency and one row per counterparty. Combine duplicates manually.
+- Complete the audited entity, audit firm, reply contact and currency fields.
+- Enter four year-end balances and two annual transaction amounts.
+
+OUTPUT AND TESTING
+The four fictional sample rows should produce four separate .xlsx files. File names include a row sequence, counterparty name and balance date. Existing files are not overwritten; use a new empty folder for repeat tests. Compare all amounts, names and dates against Dashboard and check A4 print preview. If generation stops, review the message and any files already created.
+
+GITHUB PACKAGING
+After a successful test, place AuditConfirmation.xlsm in the project root and copy selected generated example letters into sample_output/. Keep the macro-free template and VBA source as well. Never include real client data.
+
+LIMITATIONS
+The macro has not been executed in desktop Excel in the preparation environment. The template requires auditor approval before real use. Dispatch and receipt remain under auditor control.
